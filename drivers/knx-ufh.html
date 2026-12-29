@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNX UFH — Control4 driver · Signals to System</title>
+<meta name="description" content="Underfloor heating on/off for one KNX zone, with live status, its own schedule and a touchscreen page.">
+<meta name="claude:search" content="Product page for the KNX UFH Control4 driver: screenshots, price, Download, Manual and Buy PIN buttons, a spec table, features and version history.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="/"><i></i>Signals to System</a>
+  <nav><a href="/" aria-current=page>Drivers</a><a href="/manuals.html">Manuals</a><a href="/help.html">Help desk</a></nav>
+  <a class="btn sm" href="/buy-pin.html">Buy a PIN</a>
+</div></header>
+<main class="w dp">
+<p class="crumb"><a href="/">Drivers</a> › KNX UFH</p>
+<div class="dtop">
+  <div class="gal"><img src="/img/ufh-heating.png" alt="Heating tab with the heating on" width="1024" height="640" data-big><div class="thumbs"><img src="/img/ufh-schedule.png" alt="Schedule tab" data-big loading="lazy"><img src="/img/ufh-time.png" alt="Scroll-wheel time picker" data-big loading="lazy"><img src="/img/enter-pin.png" alt="Entering the PIN on the touchscreen" data-big loading="lazy"></div></div>
+  <div class="info">
+    <div class="meta"><span class="pl">Control4</span><span class="pl">KNX</span></div>
+    <h1>KNX UFH</h1>
+    <p class="lead">Underfloor heating on/off for a KNX zone, with its own schedule and a clean touchscreen page. Add one per zone: each one finds its own port and page, so 20 zones need no extra setup.</p>
+    <div class="pr big"><b>£30</b> per PIN</div>
+    <div class="cta"><a class="btn o" href="/downloads/knx_ufh_paid.c4z" download>Download</a><a class="btn o" href="/manuals/knx-ufh.html">Manual</a><a class="btn" href="/buy-pin.html?d=UFH">Buy PIN</a></div>
+    <p class="small">The download is the full driver with a 3-day free trial. Buy a PIN to keep it working.</p>
+    <table class="spec">
+      <tr><th>Version</th><td>2.7 · 29 Dec 2026</td></tr>
+      <tr><th>File</th><td>knx_ufh_paid.c4z</td></tr>
+      <tr><th>Platform</th><td>Control4</td></tr>
+      <tr><th>Needs</th><td>Control4 OS 3.0 or later and the Control4 KNX Network driver</td></tr>
+      <tr><th>Licence</th><td>One PIN per installed driver</td></tr>
+      <tr><th>Trial</th><td>3 days, every feature</td></tr>
+    </table>
+  </div>
+</div>
+<div class="two">
+  <section><h2>Features</h2><ul class="feat"><li>Two settings: the KNX On/Off and Status group addresses</li><li>Heating tab: big on/off control with live status from KNX</li><li>Schedule tab with a scroll-wheel time picker</li><li>Works on Control4 touchscreens, the app and in Composer</li><li>Follows keypads and anything else switching the same group address</li></ul></section>
+  <section><h2>Version history</h2><table class="hist"><tr><th>Version</th><th>Date</th><th>Changes</th></tr><tr><td>2.7</td><td>29 Dec 2026</td><td>Current release.</td></tr></table>
+  <p><a href="/manuals/knx-ufh.html">Read the manual</a> · <a href="/help.html?d=UFH">Ask a question or leave a comment</a></p></section>
+</div>
+</main>
+<footer id="support"><div class="w">
+  <div><h2>Support</h2><p>Installs, questions, comments or a PIN that won't work: <a href="/help.html">Help desk</a> · <a href="mailto:hello@signalstosystem.com">hello@signalstosystem.com</a></p></div>
+  <div class="copy">© 2026 Signals to System · sigtosys.com · <a href="/manuals.html">Manuals</a> · <a href="/terms.html">Terms and refunds</a> · Control4 is a trademark of Snap One, LLC. These drivers are not made or endorsed by Snap One.</div>
+</div></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+{
+  const lb = document.getElementById("lb"), big = lb.querySelector("img");
+  document.querySelectorAll("img[data-big]").forEach(i => i.addEventListener("click", () => { big.src = i.src; big.alt = i.alt; lb.classList.add("on"); }));
+  lb.addEventListener("click", () => lb.classList.remove("on"));
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+}
+</script>
+</body>
+</html>

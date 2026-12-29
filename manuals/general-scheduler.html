@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Scheduler manual · Signals to System</title>
+<meta name="description" content="Install and set-up manual for the General Scheduler Control4 driver.">
+<meta name="claude:search" content="Printable install manual for the General Scheduler Control4 driver: numbered sections for install, settings, touchscreen use, programming, PIN and troubleshooting.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="/"><i></i>Signals to System</a>
+  <nav><a href="/">Drivers</a><a href="/manuals.html" aria-current=page>Manuals</a><a href="/help.html">Help desk</a></nav>
+  <a class="btn sm" href="/buy-pin.html">Buy a PIN</a>
+</div></header>
+<main class="w man">
+<p class="crumb noprint"><a href="/">Drivers</a> › <a href="/drivers/general-scheduler.html">General Scheduler</a> › Manual</p>
+<div class="mhead"><div><h1>General Scheduler manual</h1><p class="small">Version 2.8 · 29 Dec 2026 · general_scheduler_paid.c4z</p></div>
+<div class="cta noprint"><button class="btn o" onclick="print()">Print / Save as PDF</button><a class="btn" href="/downloads/general_scheduler_paid.c4z" download>Download driver</a></div></div>
+<section><h2><span>1</span>What it does</h2><p>One scheduler for the whole house. Each schedule has a name, a time, days and a list of loads, and each load has its own action: lights on, off or dimmed; thermostats on, off or set; KNX UFH and Towel Rail drivers on or off.</p></section>
+<section><h2><span>2</span>What you need</h2><ul><li>Control4 OS 3.0 or later</li><li>Nothing else: it finds the lights, thermostats and heating drivers in the project</li></ul></section>
+<section><h2><span>3</span>Install</h2><ol><li>In Composer Pro: Driver › Add or Update Driver, pick the .c4z file.</li><li>Drag one General Scheduler into any room, for example a hallway.</li><li>Refresh Navigators.</li></ol></section>
+<section><h2><span>4</span>Settings (Properties)</h2><table class="tb"><tr><td><b>Scheduler</b></td><td>On or Off for every schedule at once.</td></tr><tr><td><b>Loads</b></td><td>Read only: the loads used by schedules.</td></tr><tr><td><b>Next Event / Last Action</b></td><td>Read only: what runs next and what ran last.</td></tr><tr><td><b>Thermostat On Mode</b></td><td>The mode used to switch a thermostat on (default Heat). Change it if your thermostats use another name, e.g. Comfort.</td></tr><tr><td><b>Licence Status / PIN</b></td><td>Trial days left, or Activated. Type the PIN here or on the touchscreen.</td></tr></table></section>
+<section><h2><span>5</span>Using it on the touchscreen</h2><ol><li>Open the scheduler on a touchscreen and tap <b>+</b> to add a schedule.</li><li>Name it, pick the loads (they are grouped by floor and room, with filters), and choose what each one does.</li><li>Set the time and days and save. Each schedule has its own switch to pause it.</li></ol></section>
+<section><h2><span>6</span>Programming</h2><h3>Events</h3><table class="tb"><tr><td><b>Schedule On</b></td><td>When a schedule ran an on action</td></tr><tr><td><b>Schedule Off</b></td><td>When a schedule ran an off action</td></tr></table><h3>Commands</h3><table class="tb"><tr><td><b>Scheduler On</b></td><td>turn every schedule back on</td></tr><tr><td><b>Scheduler Off</b></td><td>pause every schedule</td></tr><tr><td><b>Toggle Scheduler</b></td><td>&nbsp;</td></tr><tr><td><b>Run Schedule</b></td><td>run one schedule now</td></tr></table><h3>Actions (Composer)</h3><table class="tb"><tr><td><b>List Available Loads</b></td><td>lists every load the scheduler can use</td></tr><tr><td><b>Test: Turn All Thermostats On</b></td><td>checks the Thermostat On Mode</td></tr><tr><td><b>Test: Turn All Thermostats Off</b></td><td>&nbsp;</td></tr></table></section>
+<section><h2><span>7</span>Free trial and PIN</h2><ol><li>Every feature works for 3 days from install. The touchscreen shows the days left.</li>
+<li><a href="/buy-pin.html?d=SCH">Buy a PIN</a>. For this driver each installed driver needs its own PIN.</li>
+<li>On the driver's touchscreen page tap <b>Enter PIN</b>, type the 10 characters and tap <b>Activate</b>. Or type it in the <b>PIN</b> property in Composer.</li>
+<li>If the trial ends first nothing is lost: settings and schedules are kept and it works again once the PIN is in.</li></ol></section>
+<section><h2><span>8</span>Troubleshooting</h2><table class="tb"><tr><td><b>A thermostat does not turn on</b></td><td>Type the thermostat's own mode name (e.g. Heat or Comfort) in <b>Thermostat On Mode</b>, then try the <b>Test: Turn All Thermostats On</b> action.</td></tr><tr><td><b>A load is missing</b></td><td>Run <b>List Available Loads</b>. New devices show after Refresh Navigators.</td></tr><tr><td><b>Nothing runs</b></td><td>Check the <b>Scheduler</b> property is On and that the schedule's own switch is on.</td></tr></table><p>Still stuck? <a href="/help.html?d=SCH&amp;t=problem">Open a help desk request</a> with what you see.</p></section>
+</main>
+<footer id="support"><div class="w">
+  <div><h2>Support</h2><p>Installs, questions, comments or a PIN that won't work: <a href="/help.html">Help desk</a> · <a href="mailto:hello@signalstosystem.com">hello@signalstosystem.com</a></p></div>
+  <div class="copy">© 2026 Signals to System · sigtosys.com · <a href="/manuals.html">Manuals</a> · <a href="/terms.html">Terms and refunds</a> · Control4 is a trademark of Snap One, LLC. These drivers are not made or endorsed by Snap One.</div>
+</div></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+{
+  const lb = document.getElementById("lb"), big = lb.querySelector("img");
+  document.querySelectorAll("img[data-big]").forEach(i => i.addEventListener("click", () => { big.src = i.src; big.alt = i.alt; lb.classList.add("on"); }));
+  lb.addEventListener("click", () => lb.classList.remove("on"));
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+}
+</script>
+</body>
+</html>

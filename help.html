@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help desk · Signals to System</title>
+<meta name="description" content="Ask a question, report a problem or leave a comment about a Signals to System Control4 driver.">
+<meta name="claude:search" content="Help desk form: choose the topic and driver, add name, Control4 OS, licence status and a message; Send opens a pre-filled email to support.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="/"><i></i>Signals to System</a>
+  <nav><a href="/">Drivers</a><a href="/manuals.html">Manuals</a><a href="/help.html" aria-current=page>Help desk</a></nav>
+  <a class="btn sm" href="/buy-pin.html">Buy a PIN</a>
+</div></header>
+<main class="w man">
+<h1>Help desk</h1>
+<p class="small">Questions, problems, comments or ideas for a new driver. Fill this in and press Send: it opens your email with everything filled in, addressed to hello@signalstosystem.com. We reply by email, usually within one working day.</p>
+<form class="hd" id="hd">
+  <label>What is it about?<select id="t">
+    <option value="problem">A driver is not working</option><option value="pin">PIN or payment</option>
+    <option value="question">A question before buying</option><option value="comment">A comment or review</option>
+    <option value="idea">An idea for a new driver</option></select></label>
+  <label>Driver<select id="d"><option value="">Not about one driver</option><option value="EXP">Experience Button (v1.0)</option><option value="SCH">General Scheduler (v2.8)</option><option value="UFH">KNX UFH (v2.7)</option><option value="TWR">KNX Towel Rail (v2.7)</option></select></label>
+  <div class="row"><label>Your name<input id="n" autocomplete="name" required></label>
+  <label>Company (optional)<input id="c" autocomplete="organization"></label></div>
+  <div class="row" id="techrow"><label>Control4 OS version<input id="os" placeholder="e.g. 4.3.0"></label>
+  <label>Licence Status shown in Composer<input id="lic" placeholder="e.g. Trial, 2 days left"></label></div>
+  <label>Message<textarea id="m" rows="7" required placeholder="What did you do, what did you expect, what happened?"></textarea></label>
+  <p class="small">For a problem, a screenshot of the touchscreen or Composer's Lua output helps: attach it in the email before sending.</p>
+  <button class="btn" type="submit">Send</button>
+</form>
+<section><h2>Before you write</h2><ul>
+<li>Every driver has a <a href="/manuals.html">manual</a> with a troubleshooting section.</li>
+<li>A PIN unlocks the driver it was bought for. The Experience Button PIN unlocks every Experience Button in the home.</li>
+<li>Refunds and licence terms: <a href="/terms.html">Terms and refunds</a>.</li></ul></section>
+</main>
+<script>
+{
+  const V = {"EXP":"1.0","SCH":"2.8","UFH":"2.7","TWR":"2.7"}, $ = i => document.getElementById(i), qs = new URLSearchParams(location.search);
+  if (qs.get("d")) $("d").value = qs.get("d").toUpperCase();
+  if (qs.get("t")) $("t").value = qs.get("t");
+  const tech = () => $("techrow").style.display = ["problem", "pin"].includes($("t").value) ? "" : "none";
+  $("t").onchange = tech; tech();
+  $("hd").onsubmit = e => {
+    e.preventDefault();
+    const t = $("t").selectedOptions[0].text, d = $("d").value, dn = d ? $("d").selectedOptions[0].text : "";
+    const subj = "[Help desk] " + t + (d ? " - " + dn : "");
+    let b = "Type: " + t + "\n" + (d ? "Driver: " + dn + "\n" : "") + "Name: " + $("n").value + "\n" + ($("c").value ? "Company: " + $("c").value + "\n" : "");
+    if ($("techrow").style.display !== "none") b += "Control4 OS: " + ($("os").value || "-") + "\nLicence status: " + ($("lic").value || "-") + "\n";
+    b += "\n" + $("m").value + "\n";
+    location.href = "mailto:hello@signalstosystem.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(b);
+  };
+}
+</script>
+<footer id="support"><div class="w">
+  <div><h2>Support</h2><p>Installs, questions, comments or a PIN that won't work: <a href="/help.html">Help desk</a> · <a href="mailto:hello@signalstosystem.com">hello@signalstosystem.com</a></p></div>
+  <div class="copy">© 2026 Signals to System · sigtosys.com · <a href="/manuals.html">Manuals</a> · <a href="/terms.html">Terms and refunds</a> · Control4 is a trademark of Snap One, LLC. These drivers are not made or endorsed by Snap One.</div>
+</div></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+{
+  const lb = document.getElementById("lb"), big = lb.querySelector("img");
+  document.querySelectorAll("img[data-big]").forEach(i => i.addEventListener("click", () => { big.src = i.src; big.alt = i.alt; lb.classList.add("on"); }));
+  lb.addEventListener("click", () => lb.classList.remove("on"));
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+}
+</script>
+</body>
+</html>

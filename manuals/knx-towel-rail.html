@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNX Towel Rail manual · Signals to System</title>
+<meta name="description" content="Install and set-up manual for the KNX Towel Rail Control4 driver.">
+<meta name="claude:search" content="Printable install manual for the KNX Towel Rail Control4 driver: numbered sections for install, settings, touchscreen use, programming, PIN and troubleshooting.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="/"><i></i>Signals to System</a>
+  <nav><a href="/">Drivers</a><a href="/manuals.html" aria-current=page>Manuals</a><a href="/help.html">Help desk</a></nav>
+  <a class="btn sm" href="/buy-pin.html">Buy a PIN</a>
+</div></header>
+<main class="w man">
+<p class="crumb noprint"><a href="/">Drivers</a> › <a href="/drivers/knx-towel-rail.html">KNX Towel Rail</a> › Manual</p>
+<div class="mhead"><div><h1>KNX Towel Rail manual</h1><p class="small">Version 2.7 · 29 Dec 2026 · towel_rail_control_paid.c4z</p></div>
+<div class="cta noprint"><button class="btn o" onclick="print()">Print / Save as PDF</button><a class="btn" href="/downloads/towel_rail_control_paid.c4z" download>Download driver</a></div></div>
+<section><h2><span>1</span>What it does</h2><p>Switches one electric towel rail on and off over KNX, shows its live status and runs its own schedule from a Control4 touchscreen page.</p></section>
+<section><h2><span>2</span>What you need</h2><ul><li>Control4 OS 3.0 or later</li><li>The Control4 KNX Network driver and a KNX IP interface</li><li>The rail's On/Off and Status group addresses</li></ul></section>
+<section><h2><span>3</span>Install</h2><ol><li>In Composer Pro: Driver › Add or Update Driver, pick the .c4z file.</li><li>Search for <b>KNX Towel Rail</b> and drag one into the room of each towel rail.</li><li>Make sure the Control4 <b>KNX Network</b> driver is in the project and connected to your KNX IP interface.</li></ol></section>
+<section><h2><span>4</span>Connect to KNX</h2><ol><li>Connections › Network: bind the driver's <b>KNX Network</b> connection to the KNX Network driver.</li><li>In Properties, type the <b>On/Off Group Address</b> (for example 1/2/48) and the <b>Status Group Address</b> (for example 1/2/49).</li><li>Refresh Navigators. The driver shows on the touchscreens in its room.</li></ol></section>
+<section><h2><span>5</span>Settings (Properties)</h2><table class="tb"><tr><td><b>On/Off Group Address</b></td><td>The KNX group address that switches the towel rail (e.g. 1/2/48).</td></tr><tr><td><b>Status Group Address</b></td><td>The KNX group address that reports on/off back (e.g. 1/2/49).</td></tr><tr><td><b>Heating State</b></td><td>Read only: On or Off, as KNX last reported.</td></tr><tr><td><b>Next Change</b></td><td>Read only: the next schedule change.</td></tr><tr><td><b>Licence Status / PIN</b></td><td>Trial days left, or Activated. Type the PIN here or on the touchscreen.</td></tr></table></section>
+<section><h2><span>6</span>Using it on the touchscreen</h2><ol><li>Tap the towel rail icon on a touchscreen or in the app to open its page.</li><li>Tap On or Off. The status comes back from KNX.</li><li><b>Schedule</b> tab: add on and off times with the scroll wheel and pick the days.</li></ol></section>
+<section><h2><span>7</span>Programming</h2><h3>Events</h3><table class="tb"><tr><td><b>Heating On</b></td><td>When the towel rail turned on (from anywhere)</td></tr><tr><td><b>Heating Off</b></td><td>When the towel rail turned off</td></tr><tr><td><b>Switched Externally</b></td><td>When a keypad or other KNX device switched it</td></tr></table><h3>Commands</h3><table class="tb"><tr><td><b>Turn On</b></td><td>&nbsp;</td></tr><tr><td><b>Turn Off</b></td><td>&nbsp;</td></tr><tr><td><b>Toggle</b></td><td>&nbsp;</td></tr></table><h3>Actions (Composer)</h3><table class="tb"><tr><td><b>Read KNX Status</b></td><td>asks KNX for the current state</td></tr><tr><td><b>Resend State to KNX</b></td><td>sends the current state again</td></tr><tr><td><b>Re-register Group Addresses</b></td><td>use after changing addresses</td></tr><tr><td><b>Print Schedule</b></td><td>lists the schedule in Lua output</td></tr></table></section>
+<section><h2><span>8</span>Free trial and PIN</h2><ol><li>Every feature works for 3 days from install. The touchscreen shows the days left.</li>
+<li><a href="/buy-pin.html?d=TWR">Buy a PIN</a>. For this driver each installed driver needs its own PIN.</li>
+<li>On the driver's touchscreen page tap <b>Enter PIN</b>, type the 10 characters and tap <b>Activate</b>. Or type it in the <b>PIN</b> property in Composer.</li>
+<li>If the trial ends first nothing is lost: settings and schedules are kept and it works again once the PIN is in.</li></ol></section>
+<section><h2><span>9</span>Troubleshooting</h2><table class="tb"><tr><td><b>The page shows the wrong state</b></td><td>Check the Status Group Address and run the <b>Read KNX Status</b> action. The KNX actuator must send its status on that address.</td></tr><tr><td><b>Nothing switches</b></td><td>Check the binding to the KNX Network driver and the On/Off Group Address, then run <b>Re-register Group Addresses</b>.</td></tr><tr><td><b>The page does not open</b></td><td>Refresh Navigators. Each driver picks its own port automatically, so nothing else needs setting.</td></tr></table><p>Still stuck? <a href="/help.html?d=TWR&amp;t=problem">Open a help desk request</a> with what you see.</p></section>
+</main>
+<footer id="support"><div class="w">
+  <div><h2>Support</h2><p>Installs, questions, comments or a PIN that won't work: <a href="/help.html">Help desk</a> · <a href="mailto:hello@signalstosystem.com">hello@signalstosystem.com</a></p></div>
+  <div class="copy">© 2026 Signals to System · sigtosys.com · <a href="/manuals.html">Manuals</a> · <a href="/terms.html">Terms and refunds</a> · Control4 is a trademark of Snap One, LLC. These drivers are not made or endorsed by Snap One.</div>
+</div></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+{
+  const lb = document.getElementById("lb"), big = lb.querySelector("img");
+  document.querySelectorAll("img[data-big]").forEach(i => i.addEventListener("click", () => { big.src = i.src; big.alt = i.alt; lb.classList.add("on"); }));
+  lb.addEventListener("click", () => lb.classList.remove("on"));
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+}
+</script>
+</body>
+</html>
