@@ -23,7 +23,7 @@
     <option value="problem">A driver is not working</option><option value="pin">PIN or payment</option>
     <option value="question">A question before buying</option><option value="comment">A comment or review</option>
     <option value="idea">An idea for a new driver</option></select></label>
-  <label>Driver<select id="d"><option value="">Not about one driver</option><option value="EXP">Experience Button (v1.0)</option><option value="SCH">General Scheduler (v2.8)</option><option value="UFH">KNX UFH (v2.7)</option><option value="TWR">KNX Towel Rail (v2.7)</option></select></label>
+  <label>Driver<select id="d"><option value="">Not about one driver</option><option value="EXP">Experience Button (v1.1)</option><option value="SCH">General Scheduler (v2.9)</option><option value="UFH">KNX UFH (v2.8)</option><option value="TWR">KNX Towel Rail (v2.8)</option></select></label>
   <div class="row"><label>Your name<input id="n" autocomplete="name" required></label>
   <label>Company (optional)<input id="c" autocomplete="organization"></label></div>
   <div class="row" id="techrow"><label>Control4 OS version<input id="os" placeholder="e.g. 4.3.0"></label>
@@ -39,7 +39,7 @@
 </main>
 <script>
 {
-  const V = {"EXP":"1.0","SCH":"2.8","UFH":"2.7","TWR":"2.7"}, $ = i => document.getElementById(i), qs = new URLSearchParams(location.search);
+  const V = {"EXP":"1.1","SCH":"2.9","UFH":"2.8","TWR":"2.8"}, $ = i => document.getElementById(i), qs = new URLSearchParams(location.search);
   if (qs.get("d")) $("d").value = qs.get("d").toUpperCase();
   if (qs.get("t")) $("t").value = qs.get("t");
   const tech = () => $("techrow").style.display = ["problem", "pin"].includes($("t").value) ? "" : "none";
