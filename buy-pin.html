@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy a PIN — Signals to System</title>
+<meta name="claude:search" content="A shop page for buying PINs that unlock Control4 drivers after their 3-day trial. The buyer picks KNX UFH, KNX Towel Rail or General Scheduler, chooses a pack size and pays through a Stripe checkout link. Dark navy store page with product and pack cards and an order summary.">
+<meta name="description" content="Buy PINs for the KNX UFH, KNX Towel Rail and General Scheduler Control4 drivers, one PIN per driver or in packs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111d45;--card:#16245a;--line:#253774;--ink:#eef2ff;--mut:#a9b4d8;--acc:#4fc1c6;--hot:#f7e463}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:var(--acc)}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;background:var(--acc);color:#06122e;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font:800 20px "Red Hat Display",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 200deg,var(--acc),#3b4fd8,var(--acc));display:block}
+header nav{margin-left:auto}header nav a{color:var(--mut);text-decoration:none;font-weight:500}
+</style>
+<header><div class="w"><a class="logo" href="index.html"><i></i>Signals to System</a><nav><a href="index.html#drivers">All drivers</a></nav></div></header>
+
+<style>
+.top{padding:52px 0 8px}
+.top h1{font-size:clamp(32px,4.6vw,46px)}
+.top p{color:var(--mut);font-size:18px;max-width:640px;margin:14px 0 0}
+h2{font-size:22px;margin:40px 0 14px}
+.grid{display:grid;gap:14px}
+.prods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.packs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:border-color .15s}
+.card[aria-pressed=true]{border-color:var(--acc);background:#1a2c6b}
+.card h3{font-size:19px}.card p{color:var(--mut);font-size:14.5px;margin:6px 0 0}
+.from{margin-top:12px;color:var(--mut);font-size:14px}.from b{color:var(--ink);font:800 21px "Red Hat Display",sans-serif}
+.pack{text-align:center}
+.q{font:800 30px "Red Hat Display",sans-serif}.q small{font:500 14px "Red Hat Text",sans-serif;color:var(--mut)}
+.pr{font-size:19px;font-weight:600;margin-top:2px}.each{font-size:13.5px;color:var(--mut)}
+.save{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:#0b1433;background:var(--hot);border-radius:20px;padding:1px 10px}
+.sum{margin:30px 0 8px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sum .t{color:var(--mut)}.sum .t b{display:block;color:var(--ink);font:800 28px "Red Hat Display",sans-serif}
+.note{color:var(--mut);font-size:14px;margin:6px 0 0}
+@media(max-width:820px){.prods{grid-template-columns:minmax(0,1fr)}.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="w">
+  <section class="top">
+    <h1>Buy a PIN</h1>
+    <p>Each driver runs free for 3 days. A PIN unlocks one driver for good: tap Enter PIN on the driver's touchscreen page and type it in.</p>
+  </section>
+
+  <h2>Which driver?</h2>
+  <div class="grid prods" id="prods"></div>
+
+  <h2>How many PINs?</h2>
+  <div class="grid packs" id="packs"></div>
+
+  <div class="sum">
+    <div class="t" id="sumt"></div>
+    <a class="btn" id="buy" href="#">Pay with card</a>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+
+<style>
+.after{padding:56px 0 64px;margin-top:48px;border-top:1px solid var(--line);background:var(--bg2)}
+.after .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.after b{display:block;font-size:17px;margin-bottom:4px}.after span{color:var(--mut);font-size:15px}
+@media(max-width:820px){.after .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="after"><div class="w">
+  <div><b>After you pay</b><span>Your PINs are emailed to the address you give at checkout.</span></div>
+  <div><b>One PIN, one driver</b><span>A KNX UFH PIN only unlocks KNX UFH. Buy a pack if you install several.</span></div>
+  <div><b>Need help?</b><span>Email <a href="mailto:hello@signalstosystem.com">hello@signalstosystem.com</a> · <a href="guide.html">Install guide</a> · <a href="terms.html">Terms and refunds</a></span></div>
+</div></section>
+
+<script>
+{
+/* ============================ CONFIG ============================
+   price = total price of the pack in pounds
+   link  = the Stripe Payment Link for that pack (https://buy.stripe.com/...)
+           Until a link is added, the button opens an order email instead. */
+const ORDER_EMAIL = "hello@signalstosystem.com";
+const CUR = "£";
+const PRODUCTS = [
+  { id: "UFH", name: "KNX UFH", text: "Underfloor heating on/off with schedule and touchscreen page.",
+    packs: [ { qty: 1, price: 30, link: "" }, { qty: 5, price: 135, link: "" }, { qty: 10, price: 240, link: "" }, { qty: 20, price: 420, link: "" } ] },
+  { id: "TWR", name: "KNX Towel Rail", text: "Towel rail on/off with schedule and touchscreen page.",
+    packs: [ { qty: 1, price: 30, link: "" }, { qty: 5, price: 135, link: "" }, { qty: 10, price: 240, link: "" }, { qty: 20, price: 420, link: "" } ] },
+  { id: "SCH", name: "General Scheduler", text: "Schedules for lights, dimmers, heating and thermostats.",
+    packs: [ { qty: 1, price: 45, link: "" }, { qty: 5, price: 200, link: "" }, { qty: 10, price: 360, link: "" }, { qty: 20, price: 640, link: "" } ] }
+];
+/* =============================================================== */
+
+const $ = i => document.getElementById(i);
+const money = v => CUR + (v % 1 ? v.toFixed(2) : v);
+const pl = n => n > 1 ? "s" : "";
+let pi = 0, ki = 0;
+const want = (location.search.match(/[?&]d=(\w+)/) || [])[1];
+PRODUCTS.forEach((p, i) => { if (want && p.id === want.toUpperCase()) pi = i; });
+
+function render() {
+  const p = PRODUCTS[pi], k = p.packs[ki], single = p.packs[0].price / p.packs[0].qty;
+  $("prods").innerHTML = PRODUCTS.map((x, i) =>
+    `<button class="card" data-i="${i}" aria-pressed="${i === pi}"><h3>${x.name}</h3><p>${x.text}</p><div class="from">from <b>${money(Math.min(...x.packs.map(q => q.price / q.qty)))}</b> a PIN</div></button>`).join("");
+  $("packs").innerHTML = p.packs.map((q, i) => {
+    const each = q.price / q.qty, save = Math.round((1 - each / single) * 100);
+    return `<button class="card pack" data-k="${i}" aria-pressed="${i === ki}"><div class="q">${q.qty} <small>PIN${pl(q.qty)}</small></div><div class="pr">${money(q.price)}</div><div class="each">${money(each)} each</div>${save > 0 ? `<span class="save">Save ${save}%</span>` : ""}</button>`;
+  }).join("");
+  $("sumt").innerHTML = `${k.qty} × ${p.name} PIN${pl(k.qty)}<b>${money(k.price)}</b>`;
+  if (k.link) {
+    $("buy").href = k.link; $("buy").textContent = "Pay with card";
+    $("note").textContent = "Secure checkout by Stripe. Card, Apple Pay and Google Pay.";
+  } else {
+    const subj = `Order: ${k.qty} x ${p.name} PIN${pl(k.qty)}`;
+    const body = `Hello,\n\nI would like ${k.qty} x ${p.name} PIN${pl(k.qty)} (${money(k.price)}).\n\nName:\nCompany:\n\nThank you`;
+    $("buy").href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    $("buy").textContent = "Order by email";
+    $("note").textContent = `Sends your order to ${ORDER_EMAIL}. We reply with a payment link, then email your PINs.`;
+  }
+}
+$("prods").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) { pi = +b.dataset.i; ki = 0; render(); } });
+$("packs").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { ki = +b.dataset.k; render(); } });
+render();
+}
+</script>
+</body>
+</html>

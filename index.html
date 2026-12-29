@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signals to System — Control4 drivers</title>
+<meta name="claude:search" content="A website that sells Control4 drivers: KNX UFH, KNX Towel Rail and General Scheduler. Visitors read what each driver does, see touchscreen screenshots, download a 3-day free trial and buy a PIN to unlock it. Dark navy product site with screenshots, steps and a short FAQ.">
+<meta name="description" content="Control4 drivers for KNX underfloor heating, towel rails and scheduling. Install, try free for 3 days, then unlock with a PIN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111d45;--card:#16245a;--line:#253774;--ink:#eef2ff;--mut:#a9b4d8;--acc:#4fc1c6;--hot:#f7e463}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+a{color:var(--acc)}img{max-width:100%;display:block}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--acc);color:#06122e}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font:800 20px "Red Hat Display",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 200deg,var(--acc),#3b4fd8,var(--acc));display:block}
+nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;font-weight:500}nav a:hover{color:var(--ink)}
+@media(max-width:700px){nav{display:none}}
+</style>
+<header><div class="w">
+  <a class="logo" href="#top"><i></i>Signals to System</a>
+  <nav><a href="#drivers">Drivers</a><a href="#how">How it works</a><a href="guide.html">Install guide</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav>
+  <a class="btn" href="buy-pin.html">Buy a PIN</a>
+</div></header>
+
+<style>
+.hero{padding:64px 0 72px;background:radial-gradient(1200px 500px at 80% 20%,#1b2d78 0,transparent 60%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,54px)}
+.hero p{color:var(--mut);font-size:18.5px;max-width:520px;margin:20px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;color:var(--mut);font-size:15px}
+.facts b{display:block;color:var(--ink);font:800 24px "Red Hat Display",sans-serif}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top"><div class="w">
+  <div>
+    <h1>Control4 drivers for heating and scheduling</h1>
+    <p>Underfloor heating and towel rails on KNX, and a scheduler for any light, heating load or thermostat in the project. Install, try every feature free for 3 days, then unlock with a PIN.</p>
+    <div class="cta"><a class="btn" href="#drivers">See the drivers</a><a class="btn o" href="buy-pin.html">Buy a PIN</a></div>
+    <div class="facts"><div><b>3 days</b>free trial</div><div><b>1 PIN</b>per driver</div><div><b>No setup</b>port and page set automatically</div></div>
+  </div>
+  <div class="shot"><img src="img/sched-edit.png" alt="General Scheduler on a Control4 touchscreen: editing a schedule with lights set to on, off and dimmed" width="1024" height="640"></div>
+</div></section>
+
+<style>
+.drv{padding:72px 0;border-top:1px solid var(--line)}
+.drv:nth-of-type(even){background:var(--bg2)}
+.drv .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.drv.r .w>div:first-child{order:2}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#06122e;background:var(--acc);border-radius:20px;padding:3px 12px;margin-bottom:14px}
+.drv p{color:var(--mut);margin:14px 0 18px;max-width:560px}
+.drv ul{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:9px}
+.drv li{padding-left:28px;position:relative}
+.drv li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--acc)}
+.drv .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.drv .cta small{color:var(--mut);font-size:13px;width:100%}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs img{border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+@media(max-width:900px){.drv .w{grid-template-columns:minmax(0,1fr)}.drv.r .w>div:first-child{order:0}}
+</style>
+<div id="drivers"></div>
+
+<section class="drv" id="scheduler"><div class="w">
+  <div>
+    <span class="tag">Works with any project</span>
+    <h2>General Scheduler</h2>
+    <p>One scheduler for the whole house. Pick the loads, choose what each one does, set the time and days. The homeowner sets it all from the touchscreen.</p>
+    <ul>
+      <li>Lights: on, off or dimmed to a level, mixed in one schedule</li>
+      <li>Thermostats: on, off or set to a temperature</li>
+      <li>KNX UFH and KNX Towel Rail drivers on or off</li>
+      <li>Named schedules, each with its own pause switch</li>
+      <li>Loads listed by floor and room, with filters for lights, towel rails, underfloor heating and thermostats</li>
+      <li>Up to 20 schedules, any days of the week</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="downloads/general_scheduler_paid.c4z" download>Download free trial</a>
+      <a class="btn o" href="buy-pin.html?d=SCH">Buy a PIN</a>
+      <small>general_scheduler_paid.c4z · Control4 OS 3.0 or later</small>
+    </div>
+  </div>
+  <div>
+    <div class="shot"><img src="img/sched-list.png" alt="General Scheduler schedule list with named schedules and on/off switches" width="1024" height="640" data-big></div>
+    <div class="thumbs">
+      <img src="img/sched-loads.png" alt="Selecting loads, grouped by floor and room" data-big>
+      <img src="img/sched-heating.png" alt="Schedule with thermostats set to a temperature" data-big>
+      <img src="img/sched-edit.png" alt="Schedule with lights on, off and dimmed" data-big>
+    </div>
+  </div>
+</div></section>
+
+<section class="drv r" id="ufh"><div class="w">
+  <div>
+    <span class="tag">KNX</span>
+    <h2>KNX UFH</h2>
+    <p>Underfloor heating on/off for a KNX zone, with its own schedule and a clean touchscreen page. Add one per zone: each one finds its own port and page, so 20 zones need no extra setup.</p>
+    <ul>
+      <li>Two settings: the KNX On/Off and Status group addresses</li>
+      <li>Heating tab: big on/off control with live status from KNX</li>
+      <li>Schedule tab with a scroll-wheel time picker</li>
+      <li>Works on Control4 touchscreens, the app and in Composer</li>
+      <li>Follows keypads and anything else switching the same group address</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="downloads/knx_ufh_paid.c4z" download>Download free trial</a>
+      <a class="btn o" href="buy-pin.html?d=UFH">Buy a PIN</a>
+      <small>knx_ufh_paid.c4z · needs the Control4 KNX Network driver</small>
+    </div>
+  </div>
+  <div>
+    <div class="shot"><img src="img/ufh-heating.png" alt="KNX UFH touchscreen page with the heating switched on" width="1024" height="640" data-big></div>
+    <div class="thumbs">
+      <img src="img/ufh-schedule.png" alt="KNX UFH schedule tab" data-big>
+      <img src="img/ufh-time.png" alt="KNX UFH scroll-wheel time picker" data-big>
+      <img src="img/enter-pin.png" alt="Entering the PIN on the touchscreen" data-big>
+    </div>
+  </div>
+</div></section>
+
+<section class="drv" id="towel"><div class="w">
+  <div>
+    <span class="tag">KNX</span>
+    <h2>KNX Towel Rail</h2>
+    <p>Everything the KNX UFH driver does, made for electric towel rails, with its own towel rail icon. Install one per rail and set its two group addresses.</p>
+    <ul>
+      <li>On/off and status over KNX</li>
+      <li>Built-in schedule with time picker</li>
+      <li>Port and touchscreen page set up automatically</li>
+      <li>Can also be scheduled from the General Scheduler</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="downloads/towel_rail_control_paid.c4z" download>Download free trial</a>
+      <a class="btn o" href="buy-pin.html?d=TWR">Buy a PIN</a>
+      <small>towel_rail_control_paid.c4z · needs the Control4 KNX Network driver</small>
+    </div>
+  </div>
+  <div><div class="shot"><img src="img/towel-heating.png" alt="KNX Towel Rail touchscreen page" width="1024" height="640" data-big></div></div>
+</div></section>
+
+<style>
+.how{padding:80px 0;border-top:1px solid var(--line);background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px;counter-reset:s}
+.st{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--hot);color:#0b1433;font:800 18px "Red Hat Display",sans-serif;margin-bottom:14px}
+.st b{display:block;font-size:17px;margin-bottom:4px}.st span{color:var(--mut);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how" id="how"><div class="w">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="st"><b>Download and install</b><span>Add the .c4z in Composer with Driver › Add or Update Driver, then drag it into a room.</span></div>
+    <div class="st"><b>Try it for 3 days</b><span>Every feature works. The touchscreen shows how many days are left.</span></div>
+    <div class="st"><b>Buy a PIN</b><span>One PIN per driver, or a pack for several jobs. Your PINs are emailed to you.</span></div>
+    <div class="st"><b>Enter it on the touchscreen</b><span>Tap Enter PIN on the driver's page. No Composer or installer visit needed.</span></div>
+  </div>
+</div></section>
+
+<style>
+.faq{padding:80px 0;border-top:1px solid var(--line)}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:28px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:30px}
+details p{color:var(--mut);margin:10px 0 0}
+@media(max-width:800px){.qs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="faq" id="faq"><div class="w">
+  <h2>Questions</h2>
+  <div class="qs">
+    <details><summary>What happens when the trial ends?</summary><p>The driver stops controlling loads until a PIN is entered. Settings and schedules are kept, so nothing has to be set up again.</p></details>
+    <details><summary>Does one PIN work on every driver?</summary><p>No. Each PIN is made for one driver: a KNX UFH PIN won't unlock a Towel Rail or the Scheduler. Buy one PIN for each driver you install.</p></details>
+    <details><summary>Where do I enter the PIN?</summary><p>On the driver's touchscreen page, tap Enter PIN. Installers can also type it into the driver's PIN property in Composer.</p></details>
+    <details><summary>What does a PIN look like?</summary><p>10 characters made of numbers, letters and symbols. Capitals or small letters both work.</p></details>
+    <details><summary>What do I need?</summary><p>A Control4 system on OS 3.0 or later. The KNX drivers also need the Control4 KNX Network driver with your KNX interface.</p></details>
+    <details><summary>Do I have to set a port or IP address?</summary><p>No. Each driver picks its own web port and sends its page to the touchscreens automatically, even with many copies in one project.</p></details>
+  </div>
+</div></section>
+
+<style>
+footer{padding:64px 0 40px;border-top:1px solid var(--line);background:var(--bg2)}
+footer .w{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer p{color:var(--mut);margin:8px 0 0}
+.copy{width:100%;color:var(--mut);font-size:13px;margin-top:20px}
+</style>
+<footer id="support"><div class="w">
+  <div><h2>Support</h2><p>Questions, installs or a PIN that won't work: <a href="mailto:hello@signalstosystem.com">hello@signalstosystem.com</a></p></div>
+  <a class="btn" href="buy-pin.html">Buy a PIN</a>
+  <div class="copy">© <span id="yr">2026</span> Signals to System · sigtosys.com · <a href="guide.html">Install guide</a> · <a href="terms.html">Terms and refunds</a> · Control4 is a trademark of Snap One, LLC. These drivers are not made or endorsed by Snap One.</div>
+</div></footer>
+
+<style>
+.lb{position:fixed;inset:0;background:rgba(5,10,28,.9);display:none;place-items:center;z-index:20;padding:20px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-height:90vh;border-radius:12px}
+</style>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+{
+  const lb = document.getElementById("lb"), big = lb.querySelector("img");
+  document.querySelectorAll("img[data-big]").forEach(i => i.addEventListener("click", () => { big.src = i.src; big.alt = i.alt; lb.classList.add("on"); }));
+  lb.addEventListener("click", () => lb.classList.remove("on"));
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
