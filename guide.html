@@ -66,10 +66,19 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 <li>If a thermostat does not switch on, type the right mode name (for example Heat or Comfort) into the scheduler's <b>Thermostat On Mode</b> property. The Actions tab has <b>Test: Turn All Thermostats On</b> to check it.</li>
 </ol></div>
 
-<h2>4. Trial and PIN</h2>
+<h2>4. Experience Button</h2>
+<div class="card"><ol>
+<li>Add one Experience Button per experience and drag it into the room where it should show. Rename it to what the homeowner should see, for example "Good Night".</li>
+<li>Pick the <b>Experience</b> (the icon), then the <b>Button Type</b>: <b>On / Off</b> (each tap switches it), <b>Scene</b> (a tap always runs it, e.g. Movie) or <b>Momentary</b> (only fires <i>Pressed</i>, e.g. Open Gate).</li>
+<li>Put buttons that rule each other out in the same <b>Group</b>, for example Home, Away, Good Night and Holiday in <i>Modes</i>. Turning one on turns the others off.</li>
+<li>In Programming, use the events <b>Pressed</b>, <b>Turned On</b> and <b>Turned Off</b> to run lights, blinds, music, heating and security. Use <b>Turn On</b> / <b>Turn Off</b> from other programming to keep the icon right, e.g. turn Security on when the alarm is armed.</li>
+<li><b>Button Tap</b>: leave it on <i>Open control page</i> for the big status tile with On and Off buttons, or pick <i>Run straight away</i> to skip the page.</li>
+</ol></div>
+
+<h2>5. Trial and PIN</h2>
 <ul>
 <li>Every driver works fully for 3 days from install. The touchscreen shows how many days are left.</li>
-<li>When you are ready, <a href="buy-pin.html">buy a PIN</a> for that driver.</li>
+<li>When you are ready, <a href="buy-pin.html">buy a PIN</a> for that driver. For the Experience Button one PIN unlocks every Experience Button in the home: enter it on any one of them.</li>
 <li>On the driver's touchscreen page, tap <b>Enter PIN</b>, type the 10-character PIN and tap <b>Activate</b>. Capitals or small letters both work. You can also type it in the driver's <b>PIN</b> property in Composer.</li>
 <li>If the trial ends first, nothing is lost: settings and schedules are kept and the driver starts working again once the PIN is in.</li>
 </ul>

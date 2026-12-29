@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signals to System — Control4 drivers</title>
-<meta name="claude:search" content="A website that sells Control4 drivers: KNX UFH, KNX Towel Rail and General Scheduler. The home page opens on a searchable grid of driver cards with price, download and buy buttons. Visitors read what each driver does, see touchscreen screenshots, download a 3-day free trial and buy a PIN to unlock it. Dark navy product site with screenshots, steps and a short FAQ.">
+<meta name="claude:search" content="A website that sells Control4 drivers: Experience Button, KNX UFH, KNX Towel Rail and General Scheduler. The home page opens on a searchable grid of driver cards with price, download and buy buttons. Visitors read what each driver does, see touchscreen screenshots, download a 3-day free trial and buy a PIN to unlock it. Dark navy product site with screenshots, steps and a short FAQ.">
 <meta name="description" content="Control4 drivers for KNX underfloor heating, towel rails and scheduling. Install, try free for 3 days, then unlock with a PIN.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -59,6 +59,7 @@ nav a{color:var(--mut);text-decoration:none;font-weight:500}nav a:hover{color:va
 .card p{color:var(--mut);margin:0;font-size:15.5px;flex:1}
 .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
 .meta .pr{font:800 20px "Red Hat Display",sans-serif;color:var(--hot);margin-right:4px}
+.meta .new{background:var(--hot);color:#0b1433;border-radius:12px;padding:2px 10px;font-weight:700}
 .meta .pl{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:2px 10px;color:var(--ink)}
 .card .cta{display:flex;gap:10px;flex-wrap:wrap}.card .btn{min-height:42px;padding:0 16px;flex:1;justify-content:center}
 .none{color:var(--mut);display:none;padding:20px 0}
@@ -66,7 +67,7 @@ nav a{color:var(--mut);text-decoration:none;font-weight:500}nav a:hover{color:va
 </style>
 <section class="intro" id="top"><div class="w">
   <h1>Control4 drivers</h1>
-  <p>KNX underfloor heating, towel rails and a scheduler for any light or thermostat. Download any driver, try every feature free for 3 days, then unlock it with a PIN.</p>
+  <p>Experience buttons, KNX underfloor heating, towel rails and a scheduler for any light or thermostat. Download any driver, try every feature free for 3 days, then unlock it with a PIN.</p>
   <div class="find">
     <input type="search" id="q" placeholder="Search drivers, e.g. KNX, heating, schedule" aria-label="Search drivers">
     <div class="chips" role="group" aria-label="Filter drivers">
@@ -74,12 +75,22 @@ nav a{color:var(--mut);text-decoration:none;font-weight:500}nav a:hover{color:va
       <button type="button" data-f="knx" aria-pressed="false">KNX</button>
       <button type="button" data-f="heating" aria-pressed="false">Heating</button>
       <button type="button" data-f="lighting" aria-pressed="false">Lighting</button>
+      <button type="button" data-f="scene" aria-pressed="false">Scenes</button>
     </div>
   </div>
 </div></section>
 
 <section class="cat" id="drivers" aria-label="All drivers"><div class="w">
   <div class="grid" id="grid">
+    <article class="card" data-k="experience button scene scenes mode modes home away night movie party all off lighting lights icons on off">
+      <a href="#experience"><img src="img/exp-page.png" alt="Experience Button page: big Good Night status tile with On and Off buttons" width="1024" height="640"></a>
+      <div class="in">
+        <h3><a href="#experience">Experience Button</a></h3>
+        <p>Home, Away, Good Night, Movie, All Off and 26 more, with clear on/off icons. A tap opens a big status tile with On and Off buttons.</p>
+        <div class="meta"><span class="pr">£40</span><span>per home</span><span class="pl">Control4</span><span class="new">New</span><span>Updated 29 Dec 2026</span></div>
+        <div class="cta"><a class="btn o" href="downloads/experience_button_paid.c4z" download>Download</a><a class="btn" href="buy-pin.html?d=EXP">Buy PIN</a></div>
+      </div>
+    </article>
     <article class="card" data-k="general scheduler schedule timer lighting lights thermostat heating knx ufh towel any">
       <a href="#scheduler"><img src="img/sched-list.png" alt="General Scheduler schedule list on a Control4 touchscreen" width="1024" height="640"></a>
       <div class="in">
@@ -128,6 +139,35 @@ nav a{color:var(--mut);text-decoration:none;font-weight:500}nav a:hover{color:va
 @media(max-width:900px){.drv .w{grid-template-columns:minmax(0,1fr)}.drv.r .w>div:first-child{order:0}}
 </style>
 <div id="details"></div>
+
+<section class="drv r" id="experience"><div class="w">
+  <div>
+    <span class="tag">New · works with any project</span>
+    <h2>Experience Button</h2>
+    <p>The buttons a homeowner actually uses: Home, Away, Good Night, Movie, All Off. Each one shows a clear on or off icon, and a tap opens a big status tile with On and Off buttons beside it.</p>
+    <ul>
+      <li>31 experiences, each with a lit "on" and grey "off" icon: Home, Away, Good Morning, Good Night, Movie, TV, Party, Dinner, Holiday, All Off, Security, Gate, Garage, Pool, Heating and more</li>
+      <li>Three types: On / Off, Scene (a tap always runs it) and Momentary (for gates and All Off)</li>
+      <li>Groups: put Home, Away, Good Night and Holiday in "Modes" and turning one on turns the others off, so the touchscreen always shows the house mode</li>
+      <li>The page lists the other buttons in the group, so the homeowner can change mode from one screen</li>
+      <li>Events, commands and variables for programming: Pressed, Turned On, Turned Off</li>
+      <li>One PIN unlocks every Experience Button in the home</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="downloads/experience_button_paid.c4z" download>Download free trial</a>
+      <a class="btn o" href="buy-pin.html?d=EXP">Buy a PIN</a>
+      <small>experience_button_paid.c4z · Control4 OS 3.0 or later</small>
+    </div>
+  </div>
+  <div>
+    <div class="shot"><img src="img/exp-page.png" alt="Good Night switched on: big status tile with On and Off buttons and the Modes row" width="1024" height="640" data-big></div>
+    <div class="thumbs">
+      <img src="img/exp-icons.png" alt="All 31 Experience Button icons, on and off" data-big>
+      <img src="img/exp-page-off.png" alt="Experience Button page switched off, with the free trial banner" data-big>
+      <img src="img/exp-phone.png" alt="Experience Button page on a phone" data-big>
+    </div>
+  </div>
+</div></section>
 
 <section class="drv" id="scheduler"><div class="w">
   <div>
@@ -237,7 +277,7 @@ details p{color:var(--mut);margin:10px 0 0}
   <h2>Questions</h2>
   <div class="qs">
     <details><summary>What happens when the trial ends?</summary><p>The driver stops controlling loads until a PIN is entered. Settings and schedules are kept, so nothing has to be set up again.</p></details>
-    <details><summary>Does one PIN work on every driver?</summary><p>No. Each PIN is made for one driver: a KNX UFH PIN won't unlock a Towel Rail or the Scheduler. Buy one PIN for each driver you install.</p></details>
+    <details><summary>Does one PIN work on every driver?</summary><p>No. Each PIN is made for one driver: a KNX UFH PIN won't unlock a Towel Rail or the Scheduler. Buy one PIN for each driver you install. The Experience Button is the exception: one PIN unlocks every Experience Button in the home.</p></details>
     <details><summary>Where do I enter the PIN?</summary><p>On the driver's touchscreen page, tap Enter PIN. Installers can also type it into the driver's PIN property in Composer.</p></details>
     <details><summary>What does a PIN look like?</summary><p>10 characters made of numbers, letters and symbols. Capitals or small letters both work.</p></details>
     <details><summary>What do I need?</summary><p>A Control4 system on OS 3.0 or later. The KNX drivers also need the Control4 KNX Network driver with your KNX interface.</p></details>
