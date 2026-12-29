@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signals to System — Control4 drivers</title>
-<meta name="claude:search" content="A website that sells Control4 drivers: KNX UFH, KNX Towel Rail and General Scheduler. Visitors read what each driver does, see touchscreen screenshots, download a 3-day free trial and buy a PIN to unlock it. Dark navy product site with screenshots, steps and a short FAQ.">
+<meta name="claude:search" content="A website that sells Control4 drivers: KNX UFH, KNX Towel Rail and General Scheduler. The home page opens on a searchable grid of driver cards with price, download and buy buttons. Visitors read what each driver does, see touchscreen screenshots, download a 3-day free trial and buy a PIN to unlock it. Dark navy product site with screenshots, steps and a short FAQ.">
 <meta name="description" content="Control4 drivers for KNX underfloor heating, towel rails and scheduling. Install, try free for 3 days, then unlock with a PIN.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,24 +41,74 @@ nav a{color:var(--mut);text-decoration:none;font-weight:500}nav a:hover{color:va
 </div></header>
 
 <style>
-.hero{padding:64px 0 72px;background:radial-gradient(1200px 500px at 80% 20%,#1b2d78 0,transparent 60%)}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center}
-.hero h1{font-size:clamp(36px,5.2vw,54px)}
-.hero p{color:var(--mut);font-size:18.5px;max-width:520px;margin:20px 0 28px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;color:var(--mut);font-size:15px}
-.facts b{display:block;color:var(--ink);font:800 24px "Red Hat Display",sans-serif}
-@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.intro{padding:40px 0 18px;background:radial-gradient(1000px 420px at 85% 0,#1b2d78 0,transparent 60%)}
+.intro h1{font-size:clamp(30px,4.4vw,46px)}
+.intro p{color:var(--mut);font-size:17.5px;max-width:640px;margin:12px 0 22px}
+.find{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.find input{flex:1 1 320px;max-width:520px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;padding:0 16px}
+.find input:focus{outline:3px solid var(--hot);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:0 16px;border-radius:20px;border:1.5px solid var(--line);background:transparent;color:var(--mut);font:600 14px "Red Hat Text",sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#06122e}
+.cat{padding:22px 0 70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card>a img{aspect-ratio:16/10;height:auto;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
+.card .in{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card p{color:var(--mut);margin:0;font-size:15.5px;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.meta .pr{font:800 20px "Red Hat Display",sans-serif;color:var(--hot);margin-right:4px}
+.meta .pl{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:2px 10px;color:var(--ink)}
+.card .cta{display:flex;gap:10px;flex-wrap:wrap}.card .btn{min-height:42px;padding:0 16px;flex:1;justify-content:center}
+.none{color:var(--mut);display:none;padding:20px 0}
+.card[hidden]{display:none}
 </style>
-<section class="hero" id="top"><div class="w">
-  <div>
-    <h1>Control4 drivers for heating and scheduling</h1>
-    <p>Underfloor heating and towel rails on KNX, and a scheduler for any light, heating load or thermostat in the project. Install, try every feature free for 3 days, then unlock with a PIN.</p>
-    <div class="cta"><a class="btn" href="#drivers">See the drivers</a><a class="btn o" href="buy-pin.html">Buy a PIN</a></div>
-    <div class="facts"><div><b>3 days</b>free trial</div><div><b>1 PIN</b>per driver</div><div><b>No setup</b>port and page set automatically</div></div>
+<section class="intro" id="top"><div class="w">
+  <h1>Control4 drivers</h1>
+  <p>KNX underfloor heating, towel rails and a scheduler for any light or thermostat. Download any driver, try every feature free for 3 days, then unlock it with a PIN.</p>
+  <div class="find">
+    <input type="search" id="q" placeholder="Search drivers, e.g. KNX, heating, schedule" aria-label="Search drivers">
+    <div class="chips" role="group" aria-label="Filter drivers">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="knx" aria-pressed="false">KNX</button>
+      <button type="button" data-f="heating" aria-pressed="false">Heating</button>
+      <button type="button" data-f="lighting" aria-pressed="false">Lighting</button>
+    </div>
   </div>
-  <div class="shot"><img src="img/sched-edit.png" alt="General Scheduler on a Control4 touchscreen: editing a schedule with lights set to on, off and dimmed" width="1024" height="640"></div>
+</div></section>
+
+<section class="cat" id="drivers" aria-label="All drivers"><div class="w">
+  <div class="grid" id="grid">
+    <article class="card" data-k="general scheduler schedule timer lighting lights thermostat heating knx ufh towel any">
+      <a href="#scheduler"><img src="img/sched-list.png" alt="General Scheduler schedule list on a Control4 touchscreen" width="1024" height="640"></a>
+      <div class="in">
+        <h3><a href="#scheduler">General Scheduler</a></h3>
+        <p>One scheduler for the whole house: lights on, off or dimmed, thermostats on, off or set, and KNX heating drivers. Set from the touchscreen.</p>
+        <div class="meta"><span class="pr">£45</span><span>per PIN</span><span class="pl">Control4</span><span>Updated 29 Dec 2026</span></div>
+        <div class="cta"><a class="btn o" href="downloads/general_scheduler_paid.c4z" download>Download</a><a class="btn" href="buy-pin.html?d=SCH">Buy PIN</a></div>
+      </div>
+    </article>
+    <article class="card" data-k="knx ufh underfloor heating floor zone schedule">
+      <a href="#ufh"><img src="img/ufh-heating.png" alt="KNX UFH touchscreen page with the heating on" width="1024" height="640"></a>
+      <div class="in">
+        <h3><a href="#ufh">KNX UFH</a></h3>
+        <p>Underfloor heating on/off for a KNX zone, with live status, its own schedule and a touchscreen page. One driver per zone.</p>
+        <div class="meta"><span class="pr">£30</span><span>per PIN</span><span class="pl">Control4</span><span class="pl">KNX</span><span>Updated 29 Dec 2026</span></div>
+        <div class="cta"><a class="btn o" href="downloads/knx_ufh_paid.c4z" download>Download</a><a class="btn" href="buy-pin.html?d=UFH">Buy PIN</a></div>
+      </div>
+    </article>
+    <article class="card" data-k="knx towel rail heating bathroom schedule">
+      <a href="#towel"><img src="img/towel-heating.png" alt="KNX Towel Rail touchscreen page" width="1024" height="640"></a>
+      <div class="in">
+        <h3><a href="#towel">KNX Towel Rail</a></h3>
+        <p>Electric towel rail on/off over KNX, with status, a built-in schedule and its own towel rail icon. One driver per rail.</p>
+        <div class="meta"><span class="pr">£30</span><span>per PIN</span><span class="pl">Control4</span><span class="pl">KNX</span><span>Updated 29 Dec 2026</span></div>
+        <div class="cta"><a class="btn o" href="downloads/towel_rail_control_paid.c4z" download>Download</a><a class="btn" href="buy-pin.html?d=TWR">Buy PIN</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="none" id="none">No driver matches that search. Email <a href="mailto:hello@signalstosystem.com">hello@signalstosystem.com</a> to ask for one.</p>
 </div></section>
 
 <style>
@@ -77,7 +127,7 @@ nav a{color:var(--mut);text-decoration:none;font-weight:500}nav a:hover{color:va
 .thumbs img{border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
 @media(max-width:900px){.drv .w{grid-template-columns:minmax(0,1fr)}.drv.r .w>div:first-child{order:0}}
 </style>
-<div id="drivers"></div>
+<div id="details"></div>
 
 <section class="drv" id="scheduler"><div class="w">
   <div>
@@ -219,6 +269,16 @@ footer p{color:var(--mut);margin:8px 0 0}
   document.querySelectorAll("img[data-big]").forEach(i => i.addEventListener("click", () => { big.src = i.src; big.alt = i.alt; lb.classList.add("on"); }));
   lb.addEventListener("click", () => lb.classList.remove("on"));
   addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+  const q = document.getElementById("q"), cards = [...document.querySelectorAll("#grid .card")], none = document.getElementById("none");
+  let f = "all";
+  const run = () => { const t = q.value.trim().toLowerCase(); let n = 0;
+    cards.forEach(c => { const k = c.dataset.k + " " + c.textContent.toLowerCase();
+      const ok = (f === "all" || k.includes(f)) && (!t || t.split(/\s+/).every(w => k.includes(w)));
+      c.hidden = !ok; if (ok) n++; });
+    none.style.display = n ? "none" : "block"; };
+  q.addEventListener("input", run);
+  document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".chips button").forEach(x => x.setAttribute("aria-pressed", x === b)); f = b.dataset.f; run(); }));
   document.getElementById("yr").textContent = new Date().getFullYear();
 }
 </script>
